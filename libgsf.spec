@@ -6,12 +6,12 @@
 Summary:	GNOME Structured File library
 Summary(pl.UTF-8):	Biblioteka plików strukturalnych dla GNOME
 Name:		libgsf
-Version:	1.14.60
+Version:	1.14.61
 Release:	1
 License:	LGPL v2.1
 Group:		Libraries
 Source0:	https://download.gnome.org/sources/libgsf/1.14/%{name}-%{version}.tar.xz
-# Source0-md5:	098deccd3c1cc24f79f7893acf7e9c96
+# Source0-md5:	acc7a1ec7a73f3ccf95bb3a5fb9bd65e
 URL:		https://gitlab.gnome.org/GNOME/libgsf
 BuildRequires:	autoconf >= 2.54
 BuildRequires:	automake >= 1:1.7.1
@@ -31,8 +31,8 @@ BuildRequires:	rpmbuild(macros) >= 1.198
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 BuildRequires:	zlib-devel
-Requires:	glib2 >= 1:2.36.0
-Requires:	libxml2 >= 1:2.6.26
+Requires:	glib2%{?_isa} >= 1:2.36.0
+Requires:	libxml2%{?_isa} >= 1:2.6.26
 Obsoletes:	libgsf-gnome < 1.14.25
 Obsoletes:	python-gsf < 1.14.26
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -49,10 +49,10 @@ Zip).
 Summary:	Support files necessary to compile applications with libgsf
 Summary(pl.UTF-8):	Pliki do kompilowania aplikacji używających libgsf
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	bzip2-devel
-Requires:	glib2-devel >= 1:2.36.0
-Requires:	libxml2-devel >= 1:2.6.26
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	bzip2-devel%{?_isa}
+Requires:	glib2-devel%{?_isa} >= 1:2.36.0
+Requires:	libxml2-devel%{?_isa} >= 1:2.6.26
 Obsoletes:	libgsf-gnome-devel < 1.14.25
 
 %description devel
@@ -67,7 +67,7 @@ używających libgsf.
 Summary:	libgsf static libraries
 Summary(pl.UTF-8):	Statyczne biblioteki libgsf
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 Obsoletes:	libgsf-gnome-static < 1.14.25
 
 %description static
@@ -93,7 +93,7 @@ Dokumentacja API libgsf.
 Summary:	Simple document thumbnailer
 Summary(pl.UTF-8):	Prosty generator miniatur dokumentów
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n gsf-office-thumbnailer
 Simple document thumbnailer.
@@ -105,7 +105,9 @@ Prosty program tworzący miniaturki dokumentów.
 %setup -q
 
 %build
-%{?with_apidocs:%{__gtkdocize}}
+%if %{with apidocs}
+%{__gtkdocize}
+%endif
 %{__libtoolize}
 %{__aclocal} -I m4
 %{__autoconf}
